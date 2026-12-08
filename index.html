@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultimate Knowledge – Retro Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="logo">ULTIMATE<br>KNOWLEDGE</h1>
+    <div class="hud">
+      <div>ELO <b id="hudElo">1000</b></div>
+      <div>REKORD <b id="hudBest">0</b></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab on" data-tab="play">SPIELEN</button>
+    <button class="tab" data-tab="board">RANGLISTE</button>
+  </nav>
+
+  <main>
+    <section id="tab-play">
+
+      <div id="menu" class="screen">
+        <p class="blink">INSERT COIN</p>
+        <p class="lead">Endlos-Modus: Fragen von mittel bis schwer. 3 Leben. Jede Antwort verändert deine ELO-Zahl.</p>
+        <label for="name">DEIN NAME</label>
+        <input id="name" maxlength="12" placeholder="SPIELER" autocomplete="off">
+        <button class="btn" id="startBtn">START</button>
+      </div>
+
+      <div id="game" class="screen" hidden>
+        <div class="row">
+          <span id="lives" class="lives" aria-label="Leben"></span>
+          <span>PUNKTE <b id="score">0</b></span>
+          <span>SERIE <b id="streak">0</b></span>
+        </div>
+        <p class="cat" id="cat"></p>
+        <h2 class="question" id="question"></h2>
+        <div class="answers" id="answers"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <button class="btn" id="nextBtn" hidden>WEITER</button>
+      </div>
+
+      <div id="over" class="screen" hidden>
+        <h2 class="gameover">GAME OVER</h2>
+        <p class="lead" id="overText"></p>
+        <button class="btn" id="againBtn">NOCH EINMAL</button>
+      </div>
+    </section>
+
+    <section id="tab-board" hidden>
+      <div class="screen">
+        <h2 class="h2">HIGHSCORE ELO</h2>
+        <ol id="boardList" class="board"></ol>
+        <p class="lead small">Die Rivalen sind Computer-Spieler. Echte Online-Gegner brauchen einen Server.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
